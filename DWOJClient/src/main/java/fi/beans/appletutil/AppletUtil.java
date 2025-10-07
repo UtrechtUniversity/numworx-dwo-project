@@ -36,10 +36,10 @@ public class AppletUtil {
     private Locale locale;
     private Hashtable images = new Hashtable();
 
-    @Deprecated
-    public AppletUtil(java.applet.Applet old) {
-    	this( (JApplet) old);
-    }
+//    @Deprecated
+//    public AppletUtil(java.applet.Applet old) {
+//    	this( (JApplet) old);
+//    }
     
     /**
      * Geef een Applet een standaard gelocaliseerde omgeving
@@ -61,10 +61,6 @@ public class AppletUtil {
         }
         applet.setLocale(locale);
         JComponent.setDefaultLocale(locale);
-    }
-
-    public AppletUtil(JApplet applet) {
-    	this( (Applet) applet);
     }
     
     /**

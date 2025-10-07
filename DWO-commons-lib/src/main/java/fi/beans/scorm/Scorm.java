@@ -30,8 +30,8 @@ public abstract class Scorm {
             return null;
     }
     
-    @Deprecated
-    public static SCORM12APIInterface findAPI(java.applet.Applet applet) throws Exception {
-    	return findAPI( (JApplet) applet);
-    }
+//    @Deprecated
+//    public static SCORM12APIInterface findAPI(java.applet.Applet applet) throws Exception {
+//    	return findAPI( (JApplet) applet);
+//    }
 }

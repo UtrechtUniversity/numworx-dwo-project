@@ -13,7 +13,7 @@ import javax.swing.JRootPane;
 import javax.swing.RootPaneContainer;
 
 @SuppressWarnings("serial")
-public abstract class JApplet extends java.applet.Applet implements RootPaneContainer {
+public abstract class JApplet extends javax.swing.JComponent implements RootPaneContainer {
 
 	@Override
 	public void setLayeredPane(JLayeredPane layeredPane) {
@@ -29,7 +29,7 @@ public abstract class JApplet extends java.applet.Applet implements RootPaneCont
   private final JRootPane root;
 
   public void setStub(AppletStub stub) {
-	super.setStub(stub);
+	//super.setStub(stub);
     this.stub = stub;
   }
 
