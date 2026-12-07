@@ -1,5 +1,7 @@
 package nl.uu.fi.dwo.lms.gwtclient.gwt.results;
 
+import java.util.List;
+
 import javax.inject.Inject;
 
 import org.fusesource.restygwt.client.Defaults;
@@ -23,7 +25,7 @@ import nl.uu.fi.dwo.rest.dom.xapi.StatementsResult;
 @RoleScope
 class XAPIService {
   
-  private static final String COMPLETED = "http://adlnet.gov/expapi/verbs/completed";
+  public static final String COMPLETED = "http://adlnet.gov/expapi/verbs/completed";
 
 private Promise<XapiManager> man;
 
@@ -83,6 +85,19 @@ private Promise<XapiManager> man;
 		  }
 	  });
   }
+
+  public Promise<List<String>> saveStatements(List<Statement> statements) {
+    return man.then(xapi -> {
+        try {
+          Defaults.ignoreJsonNulls();
+          return xapi.getValue().saveStatements(statements);
+        } finally {
+          Defaults.dontIgnoreJsonNulls();
+        }
+      });
+
+	
+}
   
   
 }
