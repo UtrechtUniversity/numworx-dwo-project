@@ -20,13 +20,18 @@ import javax.json.JsonReader;
 import javax.json.JsonValue;
 import javax.json.JsonValue.ValueType;
 
+import fi.dwo.commons.persistence.entities.PersistentClassCourse;
+import fi.dwo.commons.persistence.entities.PersistentCourse;
+import fi.dwo.commons.persistence.entities.PersistentSchoolClass;
 import fi.dwo.commons.persistence.entities.PersistentScoContext;
 import fi.dwo.commons.persistence.entities.PersistentScoData;
 import fi.dwo.commons.persistence.entities.PersistentScoPage;
 import fi.dwo.commons.persistence.entities.PersistentScoPagePK;
 import fi.dwo.commons.persistence.entities.PersistentStudentScoContext;
+import fi.dwo.server.PersistentDataManagers.core.ClassCourseManager;
 import fi.dwo.server.PersistentDataManagers.core.ScoContextManager;
 import fi.dwo.server.PersistentDataManagers.core.ScoPageManager;
+import nl.uu.fi.dwo.rest.dom.entities.util.ResultState;
 
 public class ScoPageUtilManager {
 	
@@ -53,7 +58,7 @@ public class ScoPageUtilManager {
 				scopage.setId(pk);
 				list.add(scopage);
 			}
-
+// update courseid, label, maxfactor, maxscore, checkdocent. optlock?.
 			for(int i = 0; i < list.size(); i++) {
 				PersistentScoPage scopage = list.get(i);
 				scopage.setCourseID(sc.getCourseID());
@@ -277,7 +282,24 @@ public class ScoPageUtilManager {
 				}
 				page.setCorrectie(sumCorrectie(state));
 				Boolean result = sumDocentCorrectie(state);
-				if (result != null) page.setCheckDocent(result);
+				if (result != null) {
+					page.setCheckDocent(result);
+
+					if (!result.booleanValue()) {
+						try {
+							PersistentSchoolClass schoolclass = new PersistentSchoolClass(pssc.getClassID());
+							PersistentCourse course = new PersistentCourse(page.getCourseID());
+							List<PersistentClassCourse>list = ClassCourseManager.findEntities(schoolclass, course);
+							list.forEach(pcc -> ClassCourseManager.editResults(pcc.getClassCourseID(), ResultState.RESULTS));
+						} catch (Exception e) {
+							LOG.log(Level.WARNING, "cannot update classcourse", e);
+						}
+							
+						}
+						// remove "checks"
+				
+					}
+				
 			}
 			ScoPageManager.edit(page);
 		}
@@ -359,6 +381,31 @@ public class ScoPageUtilManager {
 			break;		
 		}
 		return null;
+	}
+
+	public static void transferPages(PersistentScoContext pc) {
+		List<PersistentScoPage> all = ScoPageManager.findAll(pc);
+		Map<Long, PersistentScoPage> org = all.stream()
+				.filter(p -> 
+					p.getId().getHasRolePK() == null
+				)
+				.collect(Collectors.toMap(p -> p.getId().getSequencenr(), Function.identity()));
+		all.forEach(p -> {
+			Long seq = p.getId().getSequencenr();
+			PersistentScoPage other = org.getOrDefault(seq, p);
+			if (p != other) {
+				//update courseid, label, maxfactor, maxscore, checkdocent
+				p.setCourseID(other.getCourseID());
+				p.setLabel(other.getLabel());
+				p.setMaxFactor(other.getMaxFactor());
+				p.setMaxScore(other.getMaxScore());
+				p.setCheckDocent(other.getCheckDocent());
+				ScoPageManager.edit(p);
+			}
+			
+			
+		} );
+	
 	}
 	
 	

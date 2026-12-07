@@ -3,14 +3,14 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>nl.uu.fi.dwo</groupId>
     <artifactId>dwo.master.pom</artifactId>
-    <version>3.0.2</version>
+    <version>3.0.3</version>
     <packaging>pom</packaging>
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <jdk.version>8</jdk.version>
         <jdk>${env.JAVA_HOME_8}</jdk>
         <buildVersion>${project.version}</buildVersion>
-	<dwoVersion>3.0.2</dwoVersion>
+	<dwoVersion>3.0.3</dwoVersion>
     </properties>
     <name>${project.build.finalName}</name>
     

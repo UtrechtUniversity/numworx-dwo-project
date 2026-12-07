@@ -4,8 +4,8 @@
 // Setup your project to serve `py-worker.js`. You should also serve
 // `pyodide.js`, and all its associated `.asm.js`, `.json`,
 // and `.wasm` files as well:
-importScripts("https://cdn.jsdelivr.net/pyodide/v0.23.4/full/pyodide.js");
-importScripts("deploy.jsp");
+import { loadPyodide } from "https://cdn.jsdelivr.net/pyodide/v314.0.7/full/pyodide.mjs";
+import { deploy } from "./export.jsp";
 
 self.state = { bytes: [], cnt: 0, off: 0, code: ""}
 
@@ -129,7 +129,7 @@ self.makeObject = (x) => {
 
 async function loadPyodideAndPackages() {
   self.pyodide = await loadPyodide();
-  self.pyodide.setStdout( { isatty: true, raw: self.output })
+  self.pyodide.setStdout( { isatty: true, raw: function(ch) { }  })
   self.pyodide.setStderr( { isatty: true, raw: self.output })
   self.pyodide.setStdin(  { isatty: true, stdin: self.input, autoEOF: true })
  // FIXME make OPTIONAL????
@@ -146,6 +146,7 @@ async function loadPyodideAndPackages() {
       };
   	self.pyodide.registerJsModule("basthon", fakeBasthonPackage)
     await self.pyodide.loadPackage(deploy + "replgwt/turtle-0.0.1-py3-none-any.whl")
+    self.pyodide.setStdout( { isatty: true, raw: self.output })
   
 }
 let pyodideReadyPromise = loadPyodideAndPackages();
