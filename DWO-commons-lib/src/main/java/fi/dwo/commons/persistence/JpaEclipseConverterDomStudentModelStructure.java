@@ -40,8 +40,8 @@ public class JpaEclipseConverterDomStudentModelStructure implements Converter {
     public Object convertDataValueToObjectValue(Object dataValue, Session session) {
         DomStudentModelStructure data;
             String latin1 = (String) dataValue;
-            dataValue = new String( latin1.getBytes(ISO_8859_1), UTF8);
-            data = g.deserialize((String) dataValue, DomStudentModelStructure.class);
+            //dataValue = new String( latin1.getBytes(ISO_8859_1), UTF8);
+            data = g.deserialize((String) latin1, DomStudentModelStructure.class);
             return data;
     }
 
