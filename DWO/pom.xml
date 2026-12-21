@@ -21,14 +21,14 @@
     
     <!-- should move project role names here that fall in the full project scope -->
     <modules>
-	   <module>../Register</module>
-       <module>../DWO-rest-lib</module> 
+<!--	   <module>../Register</module> -->
+<!--       <module>../DWO-rest-lib</module> -->
 <!--        <module>../DWO-gwt-lib</module> -->
 <!--   	   <module>../Account</module> -->
 <!--  	   <module>../DWOformule</module> -->
   	 	<module>../DWOmAccess</module>
        <module>../DWO-commons-lib</module>
-         <module>../DWO-jclient-lib</module>
+ <!--        <module>../DWO-jclient-lib</module> -->
    	 	<module>../DWO-apps</module>
 <!--  		<module>../chatgwt</module> -->
  	 	<module>../DWOGwtClient</module> 
@@ -58,12 +58,12 @@
     		<dependency>
     			<artifactId>dwo-rest-lib</artifactId>
     			<groupId>nl.uu.fi.dwo.rest</groupId>
-    			<version>3.0.4-SNAPSHOT</version>
+    			<version>3.0.3</version>
     		</dependency>
     		<dependency>
     			<artifactId>dwo-rest-lib</artifactId>
     			<groupId>nl.uu.fi.dwo.rest</groupId>
-    			<version>3.0.4-SNAPSHOT</version>
+    			<version>3.0.3</version>
 			<classifier>sources</classifier>
     		</dependency>
     		<dependency>
@@ -74,7 +74,7 @@
     		<dependency>
     			<groupId>nl.uu.fi.dwo.rest</groupId>
     			<artifactId>dwo-jclient-lib</artifactId>
-    			<version>3.0.4-SNAPSHOT</version>
+    			<version>3.0.3</version>
     		</dependency>
         <dependency>
             <groupId>nl.uu.fi.dwo</groupId>

@@ -1,8 +1,10 @@
 <%@page contentType="text/javascript" pageEncoding="UTF-8"%>
+<%@ page import="fi.dwo.server.apps.TStamp" %>
 /**
  * script en css loader
  */
 <% 
+    String tstamp = "?t=" + TStamp.BOOT/1000000L; // resolutie 1000 sec
 	String cdn = System.getProperty("CDN_HOST", "cdn.dwo.nl");
 	String env = System.getProperty("DWO_ENV","app");
 	String cas = System.getProperty("DWO_CAS", "/ideas/IdeasServlet");
@@ -19,7 +21,7 @@ var chatServer = "<%=chat%>"
 
 function script(name) {
 	var elem = document.createElement('script');
-	elem.src = deploy + name;
+	elem.src = deploy + name + '<%=tstamp%>';
 	elem.async = false;
 	document.head.appendChild(elem);
 }

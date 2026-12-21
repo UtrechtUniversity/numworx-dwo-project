@@ -1,5 +1,6 @@
 package fi.dwo.server.db;
 
-public interface TStamp {
-  public static final long BOOT = System.currentTimeMillis();
+@Deprecated
+public interface TStamp extends fi.dwo.server.apps.TStamp {
+  
 }

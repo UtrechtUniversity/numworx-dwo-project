@@ -294,7 +294,7 @@
 	<dependency>
 		<groupId>nl.uu.fi.dwo.register</groupId>
 		<artifactId>register</artifactId>
-		<version>3.0.4-SNAPSHOT</version>
+		<version>3.0.3</version>
 		<type>war</type>
 		<scope>runtime</scope>
 		<exclusions>
@@ -311,7 +311,7 @@
 	<dependency>
 		<groupId>nl.uu.fi.dwo.register</groupId>
 		<artifactId>register</artifactId>
-		<version>3.0.4-SNAPSHOT</version>
+		<version>3.0.3</version>
 		<classifier>classes</classifier>
 		<exclusions>
 			<exclusion>
@@ -339,7 +339,7 @@
 	<dependency>
 		<groupId>nl.numworx.oauth2</groupId>
 		<artifactId>oauth2client</artifactId>
-		<version>3.0.4-SNAPSHOT</version>
+		<version>3.0.3</version>
 		<classifier>classes</classifier>
 		<exclusions>
 			<exclusion>
@@ -351,7 +351,7 @@
 	<dependency>
 		<groupId>nl.numworx.oauth2</groupId>
 		<artifactId>oauth2client</artifactId>
-		<version>3.0.4-SNAPSHOT</version>
+		<version>3.0.3</version>
 		<type>war</type>
 		<scope>runtime</scope>
 	</dependency>
